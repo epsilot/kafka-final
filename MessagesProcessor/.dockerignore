@@ -1,0 +1,8 @@
+*
+!models.py
+!app.py
+!block-product.py
+!requirements.txt
+
+**/__pycache__
+*.pyc

@@ -1,0 +1,22 @@
+services:
+
+  # ====================================================================================================================
+  #
+  # Потоковая обработка клиентских запросов
+  #
+  # ====================================================================================================================
+
+  messages-processor:
+    build:
+      context: ./MessagesProcessor
+      dockerfile: Dockerfile
+    container_name: messages-processor
+    environment:
+      - BOOTSTRAP_SERVER=${BOOTSTRAP_SERVER}
+    networks:
+      - kafka-network
+    command: python app.py worker -l info
+
+networks:
+  kafka-network:
+    driver: bridge

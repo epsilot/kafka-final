@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   # ====================================================================================================================
   #
@@ -12,6 +10,7 @@ services:
       - KAFKA_ENABLE_KRAFT=yes
       - KAFKA_KRAFT_CLUSTER_ID=abcdefghijklmnopqrstuv
       - KAFKA_CFG_NODE_ID=0
+      - KAFKA_HEAP_OPTS=${KAFKA_BROKER_HEAP_OPTS}
 
       # ----------------------------------------------------------------------------------------------------------------
       # Схема подключения
@@ -67,13 +66,17 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
-
+    deploy:
+      resources:
+        limits:
+          memory: ${KAFKA_BROKER_MEM_LIMIT}
   kafka-1:
     image: bitnamilegacy/kafka:3.4
     environment:
       - KAFKA_ENABLE_KRAFT=yes
       - KAFKA_KRAFT_CLUSTER_ID=abcdefghijklmnopqrstuv
       - KAFKA_CFG_NODE_ID=1
+      - KAFKA_HEAP_OPTS=${KAFKA_BROKER_HEAP_OPTS}
 
       # ----------------------------------------------------------------------------------------------------------------
       # Схема подключения
@@ -130,13 +133,17 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
-
+    deploy:
+      resources:
+        limits:
+          memory: ${KAFKA_BROKER_MEM_LIMIT}
   kafka-2:
     image: bitnamilegacy/kafka:3.4
     environment:
       - KAFKA_ENABLE_KRAFT=yes
       - KAFKA_KRAFT_CLUSTER_ID=abcdefghijklmnopqrstuv
       - KAFKA_CFG_NODE_ID=2
+      - KAFKA_HEAP_OPTS=${KAFKA_BROKER_HEAP_OPTS}
 
       # ----------------------------------------------------------------------------------------------------------------
       # Схема подключения
@@ -193,7 +200,10 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
-
+    deploy:
+      resources:
+        limits:
+          memory: ${KAFKA_BROKER_MEM_LIMIT}
   # ====================================================================================================================
   #
   # Кластер #1
@@ -205,6 +215,7 @@ services:
       - KAFKA_ENABLE_KRAFT=yes
       - KAFKA_KRAFT_CLUSTER_ID=T121AmrrS2K0XF9rOdl2uQ
       - KAFKA_CFG_NODE_ID=0
+      - KAFKA_HEAP_OPTS=${KAFKA_BROKER_HEAP_OPTS}
 
       # ----------------------------------------------------------------------------------------------------------------
       # Схема подключения
@@ -261,6 +272,10 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: ${KAFKA_BROKER_MEM_LIMIT}
 
   kafka-1-1:
     image: bitnamilegacy/kafka:3.4
@@ -268,6 +283,7 @@ services:
       - KAFKA_ENABLE_KRAFT=yes
       - KAFKA_KRAFT_CLUSTER_ID=T121AmrrS2K0XF9rOdl2uQ
       - KAFKA_CFG_NODE_ID=1
+      - KAFKA_HEAP_OPTS=${KAFKA_BROKER_HEAP_OPTS}
 
       # ----------------------------------------------------------------------------------------------------------------
       # Схема подключения
@@ -323,6 +339,10 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: ${KAFKA_BROKER_MEM_LIMIT}
 
   kafka-1-2:
     image: bitnamilegacy/kafka:3.4
@@ -330,6 +350,7 @@ services:
       - KAFKA_ENABLE_KRAFT=yes
       - KAFKA_KRAFT_CLUSTER_ID=T121AmrrS2K0XF9rOdl2uQ
       - KAFKA_CFG_NODE_ID=2
+      - KAFKA_HEAP_OPTS=${KAFKA_BROKER_HEAP_OPTS}
 
       # ----------------------------------------------------------------------------------------------------------------
       # Схема подключения
@@ -385,6 +406,10 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: ${KAFKA_BROKER_MEM_LIMIT}
 
   kafka-connect:
     image: confluentinc/cp-kafka-connect:7.7.1
@@ -396,6 +421,7 @@ services:
       kafka-configuration:
         condition: service_completed_successfully
     environment:
+      KAFKA_HEAP_OPTS: ${KAFKA_CONNECT_HEAP_OPTS}
       CONNECT_BOOTSTRAP_SERVERS: ${BOOTSTRAP_SERVER}
       CONNECT_REST_PORT: 8083
       CONNECT_GROUP_ID: 'kafka-connect'
@@ -467,6 +493,10 @@ services:
       timeout: 5s
       retries: 2
       start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: ${KAFKA_CONNECT_MEM_LIMIT}
 
   schema-registry:
     image: bitnamilegacy/schema-registry:7.6
@@ -646,6 +676,10 @@ services:
         condition: service_healthy
     environment:
       - KAFKA_CONNECT=${KAFKA_CONNECT}
+      - KAFKA_CONNECT_SOURCE=${KAFKA_CONNECT_SOURCE}
+      - KAFKA_CONNECT_TARGET=${KAFKA_CONNECT_TARGET}
+      - TRUSTSTORE_PWD=${TRUSTSTORE_PWD}
+      - KAFKA_CONNECT_PWD=${KAFKA_CONNECT_PWD}
     volumes:
       - ./configuration/kafka-connect-configuration.sh:/opt/configuration/kafka-connect-configuration.sh:ro
     command: /opt/configuration/kafka-connect-configuration.sh

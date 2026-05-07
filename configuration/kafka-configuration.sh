@@ -62,9 +62,35 @@ kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitna
 
 kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
 --add --allow-principal User:kafka-connect \
+--operation Read --operation Write --operation Describe --operation Create --resource-pattern-type prefixed --topic 'mm2-'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:kafka-connect \
 --operation ALL  --group 'kafka-connect'
 
 kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:kafka-connect \
+--operation ALL  --resource-pattern-type prefixed --group 'connect-'
+
+
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:kafka-connect \
+--operation Read --operation Write --operation Describe --resource-pattern-type prefixed --topic 'prod.'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:kafka-connect \
+--operation Read --operation Write --operation Describe --operation Create --resource-pattern-type prefixed --topic 'mm2.'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:kafka-connect \
+--operation Create --operation Read --operation Write --operation Describe --resource-pattern-type prefixed --topic 'connect-'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:kafka-connect \
+--operation ALL  --group 'kafka-connect'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
 --add --allow-principal User:kafka-connect \
 --operation ALL  --resource-pattern-type prefixed --group 'connect-'
 

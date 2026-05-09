@@ -6,16 +6,36 @@ services:
   #
   # ====================================================================================================================
 
-  messages-processor:
+  send-products:
     build:
       context: ./MessagesProcessor
       dockerfile: Dockerfile
-    container_name: messages-processor
+    container_name: send-products
     environment:
       - BOOTSTRAP_SERVER=${BOOTSTRAP_SERVER}
+      - APP_STREAM_INPUT_TOPIC=${APP_STREAM_INPUT_TOPIC}
+      - SHOP_API_PWD=${SHOP_API_PWD}
+    volumes:
+      - ./pki/certsdb/ca.crt:/app/ca.crt:ro
+      - ./products.json:/app/products.json:ro
     networks:
       - kafka-network
-    command: python app.py worker -l info
+    command: ["python", "sender.py"]
+
+  block-product:
+    build:
+      context: ./MessagesProcessor
+      dockerfile: Dockerfile
+    container_name: block-product
+    entrypoint: ["python", "block-product.py"]
+    environment:
+      - BOOTSTRAP_SERVER=${BOOTSTRAP_SERVER}
+      - APP_STREAM_FORBIDDEN_TOPIC=${APP_STREAM_FORBIDDEN_TOPIC}
+      - CLIENT_API_PWD=${CLIENT_API_PWD}
+    volumes:
+      - ./pki/certsdb/ca.crt:/app/ca.crt:ro
+    networks:
+      - kafka-network
 
 networks:
   kafka-network:

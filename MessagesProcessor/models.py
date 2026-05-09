@@ -1,18 +1,11 @@
 import faust
 
 
-class Message(faust.Record):
-    sender: str
-    receiver: str
-    text: str
+class Product(faust.Record):
+    data: str
 
 
-class BlockEvent(faust.Record):
-    user: str
-    blocked_user: str
+class ForbiddenProduct(faust.Record):
+    name: str
     action: str
 
-
-class CensorEvent(faust.Record):
-    word: str
-    action: str

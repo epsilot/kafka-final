@@ -21,6 +21,11 @@ kafka-topics.sh --bootstrap-server "$BOOTSTRAP_SERVER" --create --topic prod.fil
 kafka-topics.sh --bootstrap-server "$BOOTSTRAP_SERVER" --create --topic prod.client_requests --partitions 3 --replication-factor 3 --command-config /opt/bitnami/kafka/config/client-ssl.properties
 kafka-topics.sh --bootstrap-server "$BOOTSTRAP_SERVER" --create --topic prod.client_recomendations --partitions 3 --replication-factor 3 --command-config /opt/bitnami/kafka/config/client-ssl.properties
 
+kafka-topics.sh --bootstrap-server "$BOOTSTRAP_SERVER" --create --topic messages_processor_app-forbidden_products_table-changelog --partitions 3 --replication-factor 3 --command-config /opt/bitnami/kafka/config/client-ssl.properties
+
+
+
+
 kafka-topics.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --create --topic prod.products --partitions 3 --replication-factor 3 --command-config /opt/bitnami/kafka/config/client-ssl.properties
 kafka-topics.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --create --topic prod.forbidden_products --partitions 3 --replication-factor 3 --command-config /opt/bitnami/kafka/config/client-ssl.properties
 kafka-topics.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --create --topic prod.filtered_products --partitions 3 --replication-factor 3 --command-config /opt/bitnami/kafka/config/client-ssl.properties
@@ -100,16 +105,41 @@ kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitna
 --add --allow-principal User:shop-api \
 --operation Write --operation Describe --topic 'prod.products'
 
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:shop-api \
+--operation ALL --resource-pattern-type prefixed --topic 'messages_processor_app-'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:shop-api \
+--operation ALL --group 'messages_processor_app'
+
 echo "client-api user"
 
 kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
---add --allow-principal User:shop-api \
+--add --allow-principal User:client-api \
+--operation Read --operation Describe --topic 'prod.products'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:client-api \
+--operation Read --operation Describe --operation Write --topic 'prod.filtered_products'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:client-api \
 --operation Write --operation Describe --topic 'prod.client_requests'
 
 kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
---add --allow-principal User:shop-api \
+--add --allow-principal User:client-api \
 --operation Read --operation Describe --topic 'prod.client_recommendations'
 
 kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
---add --allow-principal User:shop-api \
+--add --allow-principal User:client-api \
 --operation Write --operation Read --operation Describe --topic 'prod.forbidden_products'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:client-api \
+--operation ALL --resource-pattern-type prefixed --topic 'messages_processor_app-'
+
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:client-api \
+--operation ALL --group 'messages_processor_app'
+

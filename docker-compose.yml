@@ -686,6 +686,32 @@ services:
     networks:
       - kafka-network
 
+  # ====================================================================================================================
+  #
+  # Потоковая обработка клиентских запросов
+  #
+  # ====================================================================================================================
+
+  products-filter:
+    build:
+      context: ./MessagesProcessor
+      dockerfile: Dockerfile
+    container_name: products-filter
+    depends_on:
+      kafka-connect-configuration:
+        condition: service_completed_successfully
+    environment:
+      - BOOTSTRAP_SERVER=${BOOTSTRAP_SERVER}
+      - APP_STREAM_INPUT_TOPIC=${APP_STREAM_INPUT_TOPIC}
+      - APP_STREAM_OUTPUT_TOPIC=${APP_STREAM_OUTPUT_TOPIC}
+      - APP_STREAM_FORBIDDEN_TOPIC=${APP_STREAM_FORBIDDEN_TOPIC}
+      - CLIENT_API_PWD=${CLIENT_API_PWD}
+    networks:
+      - kafka-network
+    volumes:
+      - ./pki/certsdb/ca.crt:/app/ca.crt:ro
+    command: python app.py worker -l info
+
 volumes:
   kafka_0_0_data:
   kafka_0_1_data:

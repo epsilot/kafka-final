@@ -1,23 +1,35 @@
 import sys
-import os
 import asyncio
 import faust
-from models import BlockEvent
+import os
+import ssl
+from models import ForbiddenProduct
 
-KAFKA_BROKERS = os.getenv('KAFKA_BROKERS', 'kafka://127.0.0.1:9094')
-app = faust.App('block_producer', broker=KAFKA_BROKERS, web_enabled=False, topic_partitions=1)
-blocked_users_topic = app.topic('blocked_users', value_type=BlockEvent)
+app = faust.App(
+    'messages_processor_app',
+    broker=f"kafka://{os.getenv('BOOTSTRAP_SERVER')}",
+    value_serializer='json',
+    topic_partitions=3,
+    web_enabled=False,
+    broker_credentials=faust.SASLCredentials(
+        username='client-api',
+        password=os.getenv('CLIENT_API_PWD'),
+        ssl_context=ssl.create_default_context(purpose=ssl.Purpose.SERVER_AUTH, cafile='/app/ca.crt'),
+    ),
+)
+
+forbidden_products_topic = app.topic(os.getenv('APP_STREAM_FORBIDDEN_TOPIC'), value_type=ForbiddenProduct)
 
 
-async def manage_block(user, blocked_user, action):
+async def manage_block(name, action):
     async with app:
-        await blocked_users_topic.send(
-            value=BlockEvent(user=user, blocked_user=blocked_user, action=action)
+        await forbidden_products_topic.send(
+            value=ForbiddenProduct(name=name, action=action)
         )
-    print(f"Запрос отправлен: {user} -> {action} -> {blocked_user}")
+    print(f"Запрос отправлен: {action} -> {name}")
 
 if __name__ == '__main__':
-    if len(sys.argv) < 4:
-        print("Usage: python block.py who whom block/unblock")
+    if len(sys.argv) < 3:
+        print("Usage: python block-product.py product-name block/unblock")
     else:
-        asyncio.run(manage_block(sys.argv[1], sys.argv[2], sys.argv[3]))
+        asyncio.run(manage_block(sys.argv[1], sys.argv[2]))

@@ -2,9 +2,79 @@ Apache Kafka для разработки и архитектуры
 
 # Финальный проект
 
-## Подготовка инфраструктуры
+## Описание основных компонент
 
-### Настройка и запуск второго кластера
+#### Кластер 0
+
+_Сервисы docker-compose: kafka-0, kafka-1, kafka-2_ 
+
+* Основной кластер, с которым взаимодействует API.
+* Обмен информацией шифруется на основе TLS.
+* Доступ к кластеру возможет только через SASL_PLAIN over TLS.
+* Для отдельных компонент системы выданы свои ограниченные доступы через ACL.
+
+
+#### Кластер 1
+
+_Сервисы docker-compose: kafka-1-0, kafka-1-1, kafka-1-2_ 
+
+* Вспомогательный кластер. Предназначен для резервирования данных через MirrorMaker2 и для доступа для аналитики
+* Обмен информацией шифруется на основе TLS.
+* Доступ к кластеру возможет только через SASL_PLAIN over TLS.
+* Для отдельных компонент системы выданы свои ограниченные доступы через ACL.
+
+#### Kafka Connect
+
+_Сервис docker-compose: kafka-connect_
+
+* Предназначена для сохранения отфильтрованного списка продуктов в файл
+* Предназначен для выполнения копирования данных в кластер 1 по средствам MirrorMaker2
+
+#### jmx-kafka
+
+_Сервисы docker-compose: jmx-kafka-0-0, jmx-kafka-0-1, jmx-kafka-0-2, jmx-kafka-1-0, jmx-kafka-1-1, jmx-kafka-1-2_
+
+* Предназначены для экспорта метрик работы брокеров в формат Prometheus
+
+#### Мониторинг
+
+_Сервисы docker-compose: prometheus, grafana
+
+* Предназначены для сбора метрик и отображения дашбордов
+
+#### kafka-configuration
+
+_Сервис docker-compose: kafka-configuration_
+
+* Стартовая настройка кластера
+* Выполняет создание требуемых топиков
+* Выполняет настройку ACL
+
+#### kafka-connect-configuration
+
+_Сервис docker-compose: kafka-connect-configuration_
+
+* Выполняет настройку Kafka Connect
+* Создаёт коннектор FileStreamSink
+* Создаёт коннектор MirrorSourceConnector
+
+#### Фильтрация списка продуктов
+
+_Сервис docker-compose: products-filter_
+
+* Фильтрация передаваемых в систему продуктов на основе списка запрещённых продуктов
+* Реализовано на основе Kafka Stream
+* Используется библиотека python faust
+* Информация о заблокированных продуктах передаётся в топик prod.forbidden_products
+
+#### Hadoop/Spark
+
+_Сервисы docker-compose: hadoop-namenode, hadoop-datanode-1, spark-master, spark-worker-1, spark-worker-2_
+
+* Предназначен для хранения данных в HDFS
+* Выполняет аналитику на данных
+
+## Запуск и тестирование
 
 1. Генерируем идентификатор кластера
 ```shell
@@ -95,3 +165,65 @@ cat shared_files/filtered_products.txt | jq
 ```shell
 sudo docker compose -f docker-compose-app.yml run --rm spark-processor
 ```
+
+7. Выполним поиск по названию продукта
+```shell
+sudo docker compose -f docker-compose-app.yml run --rm client-api search XYZ
+
+Найдено совпадение!: {
+    "product_id": "12345",
+    "name": "Умные часы XYZ",
+    "description": "Умные часы с функцией мониторинга здоровья, GPS и уведомлениями.",
+    "price": {
+        "amount": 4999.99,
+        "currency": "RUB"
+    },
+    "category": "Электроника",
+    "brand": "XYZ",
+    "stock": {
+        "available": 150,
+        "reserved": 20
+    },
+    "sku": "XYZ-12345",
+    "tags": [
+        "умные часы",
+        "гаджеты",
+        "технологии"
+    ],
+    "images": [
+        {
+            "url": "https://example.com/images/product1.jpg",
+            "alt": "Умные часы XYZ - вид спереди"
+        },
+        {
+            "url": "https://example.com/images/product1_side.jpg",
+            "alt": "Умные часы XYZ - вид сбоку"
+        }
+    ],
+    "specifications": {
+        "weight": "50g",
+        "dimensions": "42mm x 36mm x 10mm",
+        "battery_life": "24 hours",
+        "water_resistance": "IP68"
+    },
+    "created_at": "2023-10-01T12:00:00Z",
+    "updated_at": "2023-10-10T15:30:00Z",
+    "index": "products",
+    "store_id": "store_001"
+}
+```
+
+8. Получим список рекомендованных продуктов
+
+```shell
+sudo docker compose -f docker-compose-app.yml run --rm client-api rec
+
+Прочитана пачка рекомендаций: 2
+Получена рекомендация: product_name=Умные часы REW
+Получена рекомендация: product_name=Умные часы XYZ
+```
+
+9. Проверяем, что в grafana видно метрики
+![1.png](img/1.png)
+![2.png](img/2.png)
+![3.png](img/3.png)

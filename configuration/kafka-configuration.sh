@@ -143,6 +143,10 @@ kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitna
 --add --allow-principal User:client-api \
 --operation ALL --group 'messages_processor_app'
 
+kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER" --command-config /opt/bitnami/kafka/config/client-ssl.properties \
+--add --allow-principal User:client-api \
+--operation ALL --group 'client-api-consumer'
+
 echo "spark user"
 
 kafka-acls.sh --bootstrap-server "$BOOTSTRAP_SERVER_CLUSTER_1" --command-config /opt/bitnami/kafka/config/client-ssl.properties \

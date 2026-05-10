@@ -58,6 +58,19 @@ services:
     networks:
       - kafka-network
 
+  client-api:
+    build:
+      context: ./client-api
+      dockerfile: Dockerfile
+    container_name: client-api
+    environment:
+      HADOOP_NAMENODE: ${HADOOP_NAMENODE_HTTP}
+      BOOTSTRAP_SERVER: ${KAFKA_CONNECT_SOURCE}
+      KAFKA_PASSWORD: ${CLIENT_API_PWD}
+      RECOMMENDATIONS_TOPIC: ${SPARK_KAFKA_OUT_TOPIC}
+    entrypoint: ["python", "client-api.py"]
+    networks:
+      - kafka-network
 networks:
   kafka-network:
     driver: bridge

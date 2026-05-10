@@ -88,3 +88,10 @@ cat shared_files/filtered_products.txt | jq
   }
 }
 ```
+
+
+6. Запускаем spark скрипт для сохранения данных в HDFS и "формирования" рекомендаций
+
+```shell
+sudo docker compose -f docker-compose-app.yml run --rm spark-processor
+```

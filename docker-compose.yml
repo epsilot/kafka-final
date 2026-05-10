@@ -40,7 +40,7 @@ services:
       - KAFKA_CFG_AUTHORIZER_CLASS_NAME=org.apache.kafka.metadata.authorizer.StandardAuthorizer
       - KAFKA_CFG_SUPER_USERS=User:admin
       - KAFKA_CFG_ALLOW_EVERYONE_IF_NO_ACL_FOUND=false
-      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}";
+      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}" user_spark="${SPARK_SECRET}";
       - KAFKA_CFG_LISTENER_NAME_BROKER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
       - KAFKA_CFG_LISTENER_NAME_CONTROLLER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
 
@@ -70,6 +70,8 @@ services:
       resources:
         limits:
           memory: ${KAFKA_BROKER_MEM_LIMIT}
+    restart: on-failure
+
   kafka-1:
     image: bitnamilegacy/kafka:3.4
     environment:
@@ -106,7 +108,7 @@ services:
       - KAFKA_CFG_AUTHORIZER_CLASS_NAME=org.apache.kafka.metadata.authorizer.StandardAuthorizer
       - KAFKA_CFG_SUPER_USERS=User:admin
       - KAFKA_CFG_ALLOW_EVERYONE_IF_NO_ACL_FOUND=false
-      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}";
+      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}" user_spark="${SPARK_SECRET}";
       - KAFKA_CFG_LISTENER_NAME_BROKER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
       - KAFKA_CFG_LISTENER_NAME_CONTROLLER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
 
@@ -137,6 +139,8 @@ services:
       resources:
         limits:
           memory: ${KAFKA_BROKER_MEM_LIMIT}
+    restart: on-failure
+
   kafka-2:
     image: bitnamilegacy/kafka:3.4
     environment:
@@ -173,7 +177,7 @@ services:
       - KAFKA_CFG_AUTHORIZER_CLASS_NAME=org.apache.kafka.metadata.authorizer.StandardAuthorizer
       - KAFKA_CFG_SUPER_USERS=User:admin
       - KAFKA_CFG_ALLOW_EVERYONE_IF_NO_ACL_FOUND=false
-      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}";
+      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}" user_spark="${SPARK_SECRET}";
       - KAFKA_CFG_LISTENER_NAME_BROKER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
       - KAFKA_CFG_LISTENER_NAME_CONTROLLER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
 
@@ -204,6 +208,8 @@ services:
       resources:
         limits:
           memory: ${KAFKA_BROKER_MEM_LIMIT}
+    restart: on-failure
+
   # ====================================================================================================================
   #
   # Кластер #1
@@ -245,7 +251,7 @@ services:
       - KAFKA_CFG_AUTHORIZER_CLASS_NAME=org.apache.kafka.metadata.authorizer.StandardAuthorizer
       - KAFKA_CFG_SUPER_USERS=User:admin
       - KAFKA_CFG_ALLOW_EVERYONE_IF_NO_ACL_FOUND=false
-      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}";
+      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}" user_spark="${SPARK_SECRET}";
       - KAFKA_CFG_LISTENER_NAME_BROKER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
       - KAFKA_CFG_LISTENER_NAME_CONTROLLER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
 
@@ -276,6 +282,7 @@ services:
       resources:
         limits:
           memory: ${KAFKA_BROKER_MEM_LIMIT}
+    restart: on-failure
 
   kafka-1-1:
     image: bitnamilegacy/kafka:3.4
@@ -313,7 +320,7 @@ services:
       - KAFKA_CFG_AUTHORIZER_CLASS_NAME=org.apache.kafka.metadata.authorizer.StandardAuthorizer
       - KAFKA_CFG_SUPER_USERS=User:admin
       - KAFKA_CFG_ALLOW_EVERYONE_IF_NO_ACL_FOUND=false
-      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}";
+      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}" user_spark="${SPARK_SECRET}";
       - KAFKA_CFG_LISTENER_NAME_BROKER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
       - KAFKA_CFG_LISTENER_NAME_CONTROLLER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
 
@@ -343,6 +350,7 @@ services:
       resources:
         limits:
           memory: ${KAFKA_BROKER_MEM_LIMIT}
+    restart: on-failure
 
   kafka-1-2:
     image: bitnamilegacy/kafka:3.4
@@ -380,7 +388,7 @@ services:
       - KAFKA_CFG_AUTHORIZER_CLASS_NAME=org.apache.kafka.metadata.authorizer.StandardAuthorizer
       - KAFKA_CFG_SUPER_USERS=User:admin
       - KAFKA_CFG_ALLOW_EVERYONE_IF_NO_ACL_FOUND=false
-      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}";
+      - KAFKA_CFG_LISTENER_NAME_CLIENTS_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}" user_consumer="${USER_CONSUMER_PWD}" user_producer="${USER_PRODUCER_PWD}" user_kafka-connect="${KAFKA_CONNECT_PWD}" user_schema-registry="${SCHEMA_REGISTRY_PWD}" user_shop-api="${SHOP_API_PWD}" user_client-api="${CLIENT_API_PWD}" user_spark="${SPARK_SECRET}";
       - KAFKA_CFG_LISTENER_NAME_BROKER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
       - KAFKA_CFG_LISTENER_NAME_CONTROLLER_PLAIN_SASL_JAAS_CONFIG=org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="${USER_ADMIN_PWD}" user_admin="${USER_ADMIN_PWD}";
 
@@ -410,6 +418,7 @@ services:
       resources:
         limits:
           memory: ${KAFKA_BROKER_MEM_LIMIT}
+    restart: on-failure
 
   kafka-connect:
     image: confluentinc/cp-kafka-connect:7.7.1
@@ -711,6 +720,103 @@ services:
     volumes:
       - ./pki/certsdb/ca.crt:/app/ca.crt:ro
     command: python app.py worker -l info
+
+  # ====================================================================================================================
+  #
+  # Hadoop/Spark
+  #
+  # ====================================================================================================================
+
+  hadoop-namenode:
+    image: apache/hadoop:3.4.1
+    container_name: hadoop-namenode
+    hostname: hadoop-namenode
+    user: "root"
+    platform: linux/amd64
+    deploy:
+     resources:
+       limits:
+         cpus: "1.0"
+         memory: "2g"
+    shm_size: 10G
+    ports:
+     - "9870:9870"
+     - "9000:9000"
+    networks:
+      - kafka-network
+    volumes:
+     - ./hadoop/config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
+     - ./hadoop/config/hdfs-site-namenode.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
+     - ./hadoop/namenode_entrypoint.sh:/namenode_entrypoint.sh
+    entrypoint: ["/bin/bash", "/namenode_entrypoint.sh"]
+    command: ["hdfs", "namenode"]
+
+
+  hadoop-datanode-1:
+      image: apache/hadoop:3.4.1
+      container_name: hadoop-datanode-1
+      hostname: hadoop-datanode-1
+      user: "root"
+      platform: linux/amd64
+      deploy:
+       resources:
+         limits:
+           cpus: "1.0"
+           memory: "2g"
+      shm_size: 10G
+      depends_on:
+       - hadoop-namenode
+      networks:
+        - kafka-network
+      ports:
+       - "9864:9864"
+       - "9970:9970"
+      volumes:
+       - ./hadoop/config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
+       - ./hadoop/config/hdfs-site-datanode-1.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
+       - ./hadoop/datanode_entrypoint.sh:/datanode_entrypoint.sh
+      entrypoint: ["/bin/bash", "/datanode_entrypoint.sh"]
+      command: ["hdfs", "datanode"]
+
+
+  spark-master:
+   image: bitnamilegacy/spark:3.5.4
+   container_name: spark-master
+   ports:
+     - "8080:8080"
+     - "7077:7077"
+   networks:
+     - kafka-network
+   environment:
+     SPARK_MODE: master
+     SPARK_MASTER_HOST: spark-master
+
+
+  spark-worker-1:
+   image: bitnamilegacy/spark:3.5.4
+   container_name: spark-worker-1
+   depends_on:
+     - spark-master
+   networks:
+     - kafka-network
+   environment:
+     SPARK_MODE: worker
+     SPARK_MASTER_URL: spark://spark-master:7077
+   volumes:
+     - ./pki/certsdb/kafka.truststore.jks:/bitnami/kafka/config/certs/kafka.truststore.jks:ro
+
+  spark-worker-2:
+   image: bitnamilegacy/spark:3.5.4
+   container_name: spark-worker-2
+   depends_on:
+     - spark-master
+   networks:
+     - kafka-network
+   environment:
+     SPARK_MODE: worker
+     SPARK_MASTER_URL: spark://spark-master:7077
+   volumes:
+     - ./pki/certsdb/kafka.truststore.jks:/bitnami/kafka/config/certs/kafka.truststore.jks:ro
 
 volumes:
   kafka_0_0_data:
